@@ -15,6 +15,8 @@ SPEC.loader.exec_module(SECURITY)
 BASELINE = json.loads((ROOT / "scripts/native-security-baseline.json").read_text())
 REFRESHED = {
     "github.com/ClickHouse/ch-go": ("v0.76.0", "v0.75.0"),
+    "github.com/ClickHouse/clickhouse-go/v2": ("v2.52.0", "v2.51.0"),
+    "github.com/googleapis/enterprise-certificate-proxy": ("v0.3.26", "v0.3.25"),
     "github.com/grpc-ecosystem/grpc-gateway/v2": ("v2.34.0", "v2.33.0"),
 }
 
