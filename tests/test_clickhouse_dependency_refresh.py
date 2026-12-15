@@ -35,6 +35,6 @@ def test_prior_clickhouse_dependency_is_rejected(module):
     _, previous = REFRESHED[module]
     with pytest.raises(ValueError, match="module below security floor"):
         SECURITY.check_floors(
-            {"go_version": "go1.27.4", "modules": {module: previous}, "module_gaps": []},
+            {"go_version": "go1.27.5", "modules": {module: previous}, "module_gaps": []},
             BASELINE,
         )
