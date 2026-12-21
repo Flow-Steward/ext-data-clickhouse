@@ -8,7 +8,7 @@ Configure the server host, HTTP(S) port, database and user, with any required pa
 
 ## Runtime and operation requirements
 
-Connect **ClickHouse** datasets and run parameterized workflow writes. This repository contains one installable ClickHouse extension, version **1.3.20**, with separate Linux AMD64 and ARM64 archives. No other database can be selected or installed from this package.
+Connect **ClickHouse** datasets and run parameterized workflow writes. This repository contains one installable ClickHouse extension, version **1.3.21**, with separate Linux AMD64 and ARM64 archives. No other database can be selected or installed from this package.
 
 ## Set up a ClickHouse connection
 
@@ -42,7 +42,7 @@ The visible name is ClickHouse. The legacy extension ID `flowsteward.data-connec
 
 ## Technical implementation and packaging
 
-Google MCP Toolbox is implementation tooling, pinned to tag `v1.20.0`, commit `a06773c5df4df550eec0bc52e43f3d336a70c5b5`. Its fixed native build registers only this repository's ClickHouse interfaces. Installation and runtime download no drivers. Native binaries are rebuilt for this release.
+Google MCP Toolbox is implementation tooling, pinned to tag `v1.21.0`, commit `546b0a379687e9128fd5016205992b290969e7cf`. Its fixed native build registers only this repository's ClickHouse interfaces. Installation and runtime download no drivers. Native binaries are rebuilt for this release.
 
 To package the existing verified binaries:
 
@@ -61,7 +61,7 @@ Native payloads are rebuilt with pinned Go 1.27.5 and the reviewed module securi
 
 The native build freezes the previously approved prebuilt YAML from Toolbox v1.3.0
 using `0003-approved-prebuilt-profiles.patch`; the implementation source and recorded
-version remain Toolbox v1.20.0. Unused source, tool, prompt and resource registrations
+version remain Toolbox v1.21.0. Unused source, tool, prompt and resource registrations
 are removed. Managed stdio launches use `--disable-version-check`.
 
 The pinned Go 1.27.3 image supplies only the bootstrap operating environment.
@@ -76,14 +76,14 @@ Pushes to `main` and pull requests run the shared extension build workflow. The 
 After the versioned release commit is on `main`, publish by pushing its version tag:
 
 ```sh
-git tag v1.3.20
-git push origin v1.3.20
+git tag v1.3.21
+git push origin v1.3.21
 ```
 
 The release workflow runs the shared checks, builds the target archives and publishes the GitHub release and checksums. Do not move an existing tag. To rerun a release for an existing tag, dispatch the same workflow:
 
 ```sh
-gh workflow run release.yml --repo Flow-Steward/ext-data-clickhouse --ref main -f tag=v1.3.20
+gh workflow run release.yml --repo Flow-Steward/ext-data-clickhouse --ref main -f tag=v1.3.21
 ```
 
 The manifest, descriptor (when present), package version and tag must identify the same release. Release publication uses the workflow token; no additional repository secret is required by these callers.
